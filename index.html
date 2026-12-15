@@ -3,315 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070f">
+<meta name="description" content="Fortnite streamer OnyxJuggernaut: live on TikTok, community on Discord.">
 <title>OnyxJuggernaut | Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
 :root{
-  --bg:#07050c;
-  --panel:#120b1e;
-  --panel2:#1a1028;
-  --text:#fff;
-  --muted:#b8aec8;
-  --purple:#a855f7;
-  --cyan:#22d3ee;
-  --gold:#fbbf24;
-  --line:rgba(168,85,247,.28);
+  --bg:#09070f; --surface:#110d1b; --raise:#181226;
+  --text:#f6f3fc; --muted:#b0a7c4; --faint:#8b8199;
+  --violet:#7c3aed; --violet-hi:#a78bfa; --violet-soft:#c4b5fd;
+  --live:#34d399; --line:rgba(255,255,255,.1);
+  --display:Anton,Impact,"Arial Narrow",sans-serif; --body:Manrope,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1); --gutter:clamp(20px,5vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-color:#35284f var(--bg)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
-  font-family:Inter,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 15% 0,rgba(168,85,247,.2),transparent 30%),
-    radial-gradient(circle at 88% 25%,rgba(34,211,238,.09),transparent 28%),
-    var(--bg);
-  min-height:100vh;
-  font-size:18px;
-  line-height:1.7;
-  display:flex;
-  flex-direction:column;
-  overflow-x:hidden;
+  font-family:var(--body);font-size:17px;line-height:1.65;color:var(--text);background:var(--bg);
+  min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-a{color:var(--purple)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--violet-soft);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(124,58,237,.55)}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#09070f;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s var(--ease)}
+.skip:focus{top:12px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:.005em;text-wrap:balance}
+.lead{font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:var(--muted);text-wrap:pretty;max-width:34em}
+.small{font-size:14px}
 
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#e9d5ff;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
-.eyebrow:before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
-
-h1,h2,h3{font-family:Orbitron,sans-serif;text-transform:uppercase}
-.gradient{background:linear-gradient(90deg,#fff 8%,#d8b4fe 48%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* ---------- HEADER (desktop) ---------- */
+/* ---------- header ---------- */
 .site-header{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  height:96px;
-  padding:0 clamp(20px,5vw,64px);
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  height:80px;padding:0 var(--gutter);
+  background:linear-gradient(180deg,rgba(9,7,15,.92),rgba(9,7,15,.72));backdrop-filter:blur(16px) saturate(1.3);
   border-bottom:1px solid var(--line);
-  background:rgba(7,5,12,.86);
-  backdrop-filter:blur(18px);
 }
-.site-header .brand{display:flex;align-items:center;text-decoration:none}
-.site-header .brand img{height:64px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(168,85,247,.3))}
-
-.header-nav{display:flex;align-items:center;gap:30px}
-.header-nav a{font-family:Orbitron,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent;transition:.2s}
-.header-nav a:hover{color:#fff}
-.header-nav a.active{color:#fff;border-bottom-color:var(--purple)}
-
-.header-right{display:flex;align-items:center;gap:14px}
-.social-row{display:flex;gap:10px}
-.social-icon{width:42px;height:42px;display:grid;place-items:center;color:#fff;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);transition:.2s}
-.social-icon:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 0 24px rgba(168,85,247,.35)}
+.brand{display:flex;align-items:center;flex-shrink:0}
+.brand img{height:54px;width:auto;display:block}
+.header-nav{display:flex;gap:4px}
+.header-nav a{position:relative;padding:10px 14px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;border-radius:999px;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.header-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.header-nav a[aria-current="page"]{color:#fff;background:rgba(124,58,237,.28)}
+.header-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.social-row{display:flex;gap:6px}
+.social-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:color .2s var(--ease),background-color .2s var(--ease)}
+.social-icon:hover{color:#fff;background:rgba(255,255,255,.08)}
 .social-icon svg{width:20px;height:20px}
-
-.live-badge{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border-radius:12px;text-decoration:none;color:#ddd;background:#19151f;border:1px solid rgba(255,255,255,.1);font-family:Orbitron,sans-serif;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:50%;background:#888}
-.live-badge.is-live{color:#fff;background:rgba(34,197,94,.15);border-color:#22c55e}
-.live-badge.is-live .dot{background:#22c55e;box-shadow:0 0 12px #22c55e}
-
-/* Hamburger button — hidden on desktop */
-.hamburger-btn{
-  display:none;
-  width:44px;height:44px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:rgba(255,255,255,.05);
-  cursor:pointer;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
+.live-badge{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);white-space:nowrap;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.live-badge:hover{color:#fff;border-color:rgba(255,255,255,.25)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.live-badge.is-live{color:#fff;border-color:var(--live);background:rgba(52,211,153,.12)}
+.live-badge.is-live .dot{background:var(--live);box-shadow:0 0 10px var(--live)}
+@media (prefers-reduced-motion:no-preference){
+  .live-badge.is-live .dot{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
 }
-.hamburger-btn span{display:block;width:20px;height:2px;background:#fff;transition:.25s;border-radius:2px}
-body.menu-open .hamburger-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-body.menu-open .hamburger-btn span:nth-child(2){opacity:0}
-body.menu-open .hamburger-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hamburger-btn{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--surface);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background-color .2s var(--ease)}
+.hamburger-btn:hover{background:var(--raise)}
+.hamburger-btn span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
 
-/* Mobile slide/fade overlay menu */
-#mobile-menu{
-  position:fixed;inset:0;z-index:90;
-  background:rgba(7,5,12,.98);
-  backdrop-filter:blur(14px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;
-  opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
-#mobile-menu .mobile-menu-logo{height:54px;width:auto;margin-bottom:-16px;filter:drop-shadow(0 0 12px rgba(168,85,247,.35))}
-body.menu-open #mobile-menu{opacity:1;pointer-events:auto}
-#mobile-menu nav{display:flex;flex-direction:column;align-items:center;gap:22px}
-#mobile-menu nav a{font-family:Orbitron,sans-serif;font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none}
-#mobile-menu nav a.active{color:#fff}
-#mobile-menu .social-row{gap:16px}
-#mobile-menu .social-icon{width:52px;height:52px}
-#mobile-menu .social-icon svg{width:24px;height:24px}
-
-@media(min-width:901px){
-  #mobile-menu{display:none !important}
-}
+dialog#menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--text);background:radial-gradient(36rem 28rem at 50% 18%,rgba(124,58,237,.3),transparent 70%),var(--bg)}
+dialog#menu[open]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:36px;padding:0 var(--gutter)}
+dialog#menu::backdrop{background:var(--bg)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
+.menu-logo{height:56px;width:auto}
+dialog#menu nav{display:flex;flex-direction:column;gap:4px}
+dialog#menu nav a{font-family:var(--display);font-size:clamp(40px,12vw,64px);line-height:1.1;color:var(--muted);text-decoration:none;transition:color .2s var(--ease)}
+dialog#menu nav a:hover,dialog#menu nav a[aria-current="page"]{color:#fff}
+dialog#menu .social-icon{width:48px;height:48px}
+dialog#menu .social-icon svg{width:24px;height:24px}
+.menu-close{position:absolute;top:17px;right:var(--gutter);width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:#fff;cursor:pointer}
+.menu-close svg{width:20px;height:20px}
+@media(min-width:901px){dialog#menu{display:none !important}}
 @media(max-width:900px){
-  .site-header .header-nav,.site-header .header-right{display:none}
+  .header-nav,.header-right{display:none}
   .hamburger-btn{display:flex}
-  .site-header{height:66px}
-  .site-header .brand img{height:40px}
+  .site-header{height:68px}
+  .brand img{height:42px}
 }
 
-/* ---------- MAIN ---------- */
 main{flex:1;min-width:0}
+.wrap{width:min(100% - 2*var(--gutter),1240px);margin-inline:auto}
 
-.page-hero{max-width:1180px;margin:0 auto;padding:48px 24px 40px;overflow-wrap:break-word}
-.home-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.home-hero-logo{height:min(46vh,400px);width:auto;display:block;justify-self:center;filter:drop-shadow(0 0 30px rgba(168,85,247,.35))}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;border:0;font:700 17px/1 var(--body);color:#fff;text-decoration:none;cursor:pointer;background:var(--violet);box-shadow:0 10px 30px -8px rgba(124,58,237,.7);transition:transform .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{background:#8b4df0;transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(124,58,237,.8)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:20px;height:20px}
+.textlink{font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:rgba(196,181,253,.5);text-underline-offset:6px;text-decoration-thickness:2px;transition:text-decoration-color .2s var(--ease),color .2s var(--ease)}
+.textlink:hover{text-decoration-color:var(--violet-soft);color:var(--violet-soft)}
+
+/* ---------- home hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);align-items:center;min-height:calc(100svh - 80px);padding-block:24px 56px}
+.hero-art{grid-column:6 / -1;grid-row:1;position:relative;justify-self:end;display:flex;justify-content:center;align-items:center;width:100%}
+.hero-art:before{content:"";position:absolute;inset:6% 0 0;background:radial-gradient(closest-side,rgba(124,58,237,.55),rgba(124,58,237,.14) 55%,transparent 75%);filter:blur(24px);z-index:0}
+.mascot{position:relative;z-index:1;height:min(76vh,700px);width:auto;aspect-ratio:1000/922;max-width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.hero-copy{grid-column:1 / 7;grid-row:1;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding-block:24px}
+.hero-copy .lead{max-width:21em}
+.hero-copy h1{font-size:clamp(54px,7.4vw,116px);text-transform:uppercase;text-shadow:0 4px 40px rgba(9,7,15,.8)}
+.hero-copy h1 em{font-style:normal;color:#b79cff}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.next{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--violet)}
+.next .small{color:var(--faint)}
+.next strong{font-size:19px;font-weight:700}
 @media(max-width:900px){
-  .home-hero-grid{grid-template-columns:1fr}
-  .home-hero-logo{height:min(32vh,220px);margin:8px auto 0;justify-self:stretch}
+  .hero{grid-template-columns:1fr;min-height:0;padding-block:8px 40px}
+  .hero-art,.hero-copy{grid-column:1;grid-row:auto}
+  .mascot{height:auto;width:min(86%,440px)}
+  .hero-copy{margin-top:-8px;gap:22px}
+  .hero-art:before{inset:0}
 }
-.page-hero h1{font-size:clamp(22px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:break-word}
-.page-hero .sub{margin-top:24px;max-width:680px;color:var(--muted);font-size:clamp(17px,1.6vw,20px)}
-.page-hero .sub strong{color:#fff}
 
-section.content{max-width:1180px;margin:0 auto;padding:20px 24px 40px}
-.section-head{margin-bottom:36px}
-.section-head h2{font-size:clamp(28px,4vw,42px)}
-.section-head p{max-width:640px;color:var(--muted);margin-top:12px;font-size:17px;line-height:1.65}
+/* ---------- home sections ---------- */
+.band{padding-block:clamp(56px,9vw,120px)}
+.band+.band{border-top:1px solid var(--line)}
+.statement{font-family:var(--display);font-weight:400;font-size:clamp(32px,5.2vw,72px);line-height:1.04;text-transform:uppercase;max-width:20em;text-wrap:balance}
+.statement span{color:var(--violet-soft)}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,6vw,96px);align-items:start;margin-top:clamp(32px,5vw,64px)}
+.two p+p{margin-top:18px}
+.signoff{font-style:italic;color:var(--text);font-size:19px}
+.week-glance{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:36px}
+.glance{padding:clamp(22px,3vw,36px);border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.glance.fixed{background:linear-gradient(160deg,rgba(124,58,237,.34),var(--surface) 70%);border-color:rgba(167,139,250,.4)}
+.glance .d{color:var(--muted);font-weight:600}
+.glance .t{font-family:var(--display);font-size:clamp(34px,4.6vw,60px);line-height:1;margin-top:8px}
+.glance.loose .t{color:var(--faint)}
+.band-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.band-head h2{font-size:clamp(40px,6vw,84px);text-transform:uppercase}
+@media(max-width:900px){.two,.week-glance{grid-template-columns:1fr}}
 
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 12px 34px rgba(0,0,0,.22)}
+/* ---------- inner pages ---------- */
+.page-head{padding-block:clamp(32px,5vw,64px) clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px}
+.page-head h1{font-size:clamp(56px,8.4vw,128px);text-transform:uppercase}
+.page-body{padding-bottom:clamp(56px,8vw,112px)}
 
-/* Schedule page */
-.schedule-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:900px){
-  .schedule-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .day-card{padding:16px 10px}
-  .day-card .day{font-size:12px;margin-bottom:8px}
-  .day-card .time{font-size:16px}
-}
-.day-card{text-align:center;padding:16px 14px}
-.day-card .day{font-family:Orbitron;font-size:13px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
-.day-card .time{font-family:Orbitron;font-size:17px;color:#fff}
-.day-card.fixed{border-color:var(--purple)}
-.day-card.fixed .time{background:linear-gradient(90deg,#fff,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}
-.day-card.spontaneous{border-style:dashed}
-.day-card.spontaneous .time{color:var(--gold);font-size:15px;letter-spacing:.03em}
+.week{list-style:none;border-top:1px solid var(--line)}
+.week li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 24px;padding:clamp(16px,2.4vw,28px) 0;border-bottom:1px solid var(--line);transition:background-color .25s var(--ease),padding-inline .25s var(--ease)}
+.week .d{font-family:var(--display);font-size:clamp(32px,5vw,64px);line-height:1;text-transform:uppercase}
+.week .t{font-family:var(--display);font-size:clamp(26px,3.6vw,46px);line-height:1;text-align:right;background:linear-gradient(180deg,#fff,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.week .local{grid-column:1 / -1;color:var(--faint);font-size:14px;text-align:right}
+.week .local:empty{display:none}
+.week li.loose .d{color:var(--faint)}
+.week li.loose .t{background:none;color:var(--faint);font-size:clamp(20px,2.6vw,32px);-webkit-text-fill-color:currentColor}
+@media (hover:hover){.week li:hover{background:rgba(124,58,237,.1);padding-inline:16px}}
+.week li.today{background:linear-gradient(90deg,rgba(124,58,237,.3),transparent);padding-inline:16px;box-shadow:inset 3px 0 0 var(--violet-hi)}
+.week li.today .d:after{content:" today";font:700 14px var(--body);text-transform:none;color:var(--violet-soft);margin-left:10px;letter-spacing:0}
+.after{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 
-/* Shop page */
-.shop-intro{max-width:700px;margin-bottom:44px}
-.shop-intro p{color:var(--muted);font-size:19px}
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:900px){.product-grid{grid-template-columns:1fr}}
-.product-card{overflow:hidden;padding:0}
-.product-card .thumb{height:84px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(34,211,238,.1));border-bottom:1px solid var(--line)}
-.product-card .thumb svg{width:28px;height:28px;color:var(--purple);opacity:.7}
-.product-card .info{padding:12px 16px}
-.product-card h3{font-size:14px;color:#fff;margin-bottom:5px}
-@media(max-width:900px){
-  .product-card{display:flex;flex-direction:row;align-items:center}
-  .product-card .thumb{height:auto;width:76px;flex-shrink:0;align-self:stretch;border-bottom:none;border-right:1px solid var(--line)}
-  .product-card .thumb svg{width:30px;height:30px}
-  .product-card .info{padding:14px 18px}
-  .product-card h3{margin-bottom:6px;font-size:15px}
-}
-.soon-pill{display:inline-block;font-family:Orbitron;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);padding:5px 10px;border-radius:999px}
+.timeline{list-style:none;position:relative;margin-left:10px;padding-left:clamp(28px,5vw,64px);border-left:2px solid var(--line)}
+.timeline li{position:relative;padding-bottom:clamp(40px,6vw,72px)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:calc(-1 * clamp(28px,5vw,64px) - 11px);top:6px;width:20px;height:20px;border-radius:50%;background:var(--violet-hi);box-shadow:0 0 0 6px var(--bg),0 0 28px rgba(167,139,250,.7)}
+.timeline li.upcoming:before{background:var(--bg);border:2px dashed var(--violet-hi);box-shadow:0 0 0 6px var(--bg)}
+.timeline .state{display:block;font-weight:700;color:var(--violet-soft);margin-bottom:8px}
+.timeline li.upcoming .state{color:var(--muted)}
+.timeline h2{font-size:clamp(34px,5.4vw,76px);text-transform:uppercase;margin-bottom:16px}
+.timeline p{max-width:34em;color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
 
-/* Contact page */
-.contact-wrap{max-width:560px}
-.contact-form{display:flex;flex-direction:column;gap:18px}
-.contact-form label{font-family:Orbitron;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
-.contact-form input,.contact-form textarea{
-  width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(255,255,255,.03);color:#fff;font-family:Inter,sans-serif;font-size:16px;
-}
-.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
-.contact-form textarea{min-height:160px;resize:vertical}
-.contact-form button{
-  font-family:Orbitron,sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
-  padding:16px 30px;border-radius:14px;color:#07050c;background:linear-gradient(90deg,var(--purple),var(--cyan));
-  border:none;cursor:pointer;transition:.2s;
-}
-.contact-form button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(168,85,247,.35)}
+.shelf{list-style:none;border-top:1px solid var(--line)}
+.shelf li{display:flex;justify-content:space-between;align-items:baseline;gap:16px 24px;flex-wrap:wrap;padding:clamp(20px,3vw,36px) 0;border-bottom:1px solid var(--line);transition:padding-inline .25s var(--ease),background-color .25s var(--ease)}
+@media(max-width:600px){.shelf li{flex-direction:column;align-items:flex-start;gap:4px}}
+.shelf h2{font-size:clamp(40px,7vw,104px);text-transform:uppercase;transition:color .25s var(--ease)}
+.shelf span{color:var(--faint);font-weight:600}
+@media (hover:hover){.shelf li:hover{padding-inline:20px;background:rgba(124,58,237,.1)}.shelf li:hover h2{color:var(--violet-soft)}}
+
+.contact-form{display:grid;gap:22px;max-width:640px}
+.contact-form label{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:8px}
+.contact-form input,.contact-form textarea{width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:#fff;font:500 17px/1.4 var(--body);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}
+.contact-form input:hover,.contact-form textarea:hover{border-color:rgba(255,255,255,.28)}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--violet-hi);background:var(--raise);box-shadow:0 0 0 4px rgba(124,58,237,.3)}
+.contact-form input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 100px #181226 inset}
+.contact-form textarea{min-height:180px;resize:vertical}
+.contact-form .btn{justify-self:start}
 .contact-form .hp{position:absolute;left:-9999px}
 
-footer{margin-top:auto;text-align:center;border-top:1px solid var(--line);padding:18px 20px 22px;color:#81768f;font-size:13px}
-footer p+p{margin-top:4px}
+footer{margin-top:auto;border-top:1px solid var(--line);padding:26px var(--gutter);color:var(--faint);font-size:14px;text-align:center}
 
+/* ---------- motion (progressive enhancement) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes enter{from{opacity:0;translate:0 24px}}
+  .hero-copy>*{animation:enter .8s var(--ease) both}
+  .hero-copy>*:nth-child(2){animation-delay:.08s}
+  .hero-copy>*:nth-child(3){animation-delay:.16s}
+  .hero-copy>*:nth-child(4){animation-delay:.24s}
+  .mascot{animation:enter 1s var(--ease) both .1s}
+  @supports ((animation-timeline:view()) and (animation-range:entry)){
+    @keyframes rise{from{opacity:0;translate:0 36px}}
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes drift{to{translate:0 48px;scale:1.04}}
+    .hero-art .mascot{animation:enter 1s var(--ease) both .1s,drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 70vh}
+  }
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <a href="index.html" class="brand">
-    <img src="emblem.png" alt="OnyxJuggernaut">
-  </a>
-  <nav class="header-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="schedule.html" class="">Stream Schedule</a>
-      <a href="events.html" class="">Special Events</a>
-      <a href="shop.html" class="">Shop</a>
-      <a href="contact.html" class="">Contact</a>
+  <a href="index.html" class="brand"><img src="emblem.png" width="600" height="208" alt="OnyxJuggernaut, home"></a>
+  <nav class="header-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="schedule.html">Stream Schedule</a>
+      <a href="events.html">Special Events</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
   </nav>
   <div class="header-right">
     <div class="social-row">
-      <a class="social-icon" href="https://www.tiktok.com/@onyxjuggernaut?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-.7-.77-1.1-1.76-1.1-2.82h-3.1v13.36c0 1.56-1.27 2.83-2.83 2.83a2.83 2.83 0 0 1-2.83-2.83 2.83 2.83 0 0 1 2.83-2.83c.28 0 .55.04.8.12v-3.15c-.27-.04-.53-.06-.8-.06A5.94 5.94 0 0 0 3.64 16.4a5.94 5.94 0 0 0 5.93 5.94 5.94 5.94 0 0 0 5.93-5.94V9.02a7.9 7.9 0 0 0 4.6 1.47V7.4a4.85 4.85 0 0 1-3.5-1.58z"/></svg>
-        </a>
-        <a class="social-icon" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener" aria-label="Discord">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A17.6 17.6 0 0 0 15.9 4a12.5 12.5 0 0 0-.6 1.2 16.3 16.3 0 0 0-4.8 0A12.5 12.5 0 0 0 9.9 4a17.5 17.5 0 0 0-4.4 1.4C2.9 8.8 2.2 12.1 2.5 15.3a17.7 17.7 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.8-.9.2-.1.3-.3.5-.4a12.6 12.6 0 0 0 10.6 0c.2.1.3.3.5.4-.6.4-1.2.6-1.8.9.3.7.7 1.3 1.1 1.9a17.6 17.6 0 0 0 5.4-2.7c.4-3.7-.6-7-2.2-9.9zM9.7 13.5c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6zm5.6 0c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6z"/></svg>
-        </a>
-        <a class="social-icon" href="https://www.youtube.com/@onyxjuggernaut" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.44-5.02a3 3 0 0 0-2.1-2.1C17.8 4.4 12 4.4 12 4.4s-5.8 0-7.46.48a3 3 0 0 0-2.1 2.1C2 8.6 2 12 2 12s0 3.4.44 5.02a3 3 0 0 0 2.1 2.1C6.2 19.6 12 19.6 12 19.6s5.8 0 7.46-.48a3 3 0 0 0 2.1-2.1C22 15.4 22 12 22 12Z"/><path d="M10 15.2 15.5 12 10 8.8v6.4Z" fill="#07050c"/></svg>
-        </a>
-    </div>
-    <a id="live-badge" class="live-badge" href="https://www.tiktok.com/@onyxjuggernaut" target="_blank" rel="noopener">
-      <span class="dot"></span>
-      <span id="live-badge-text">Offline</span>
-    </a>
+        <a class="social-icon" href="https://www.tiktok.com/@onyxjuggernaut?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82c-.7-.77-1.1-1.76-1.1-2.82h-3.1v13.36c0 1.56-1.27 2.83-2.83 2.83a2.83 2.83 0 0 1-2.83-2.83 2.83 2.83 0 0 1 2.83-2.83c.28 0 .55.04.8.12v-3.15c-.27-.04-.53-.06-.8-.06A5.94 5.94 0 0 0 3.64 16.4a5.94 5.94 0 0 0 5.93 5.94 5.94 5.94 0 0 0 5.93-5.94V9.02a7.9 7.9 0 0 0 4.6 1.47V7.4a4.85 4.85 0 0 1-3.5-1.58z"/></svg></a>
+        <a class="social-icon" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener" aria-label="Discord (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 5.4A17.6 17.6 0 0 0 15.9 4a12.5 12.5 0 0 0-.6 1.2 16.3 16.3 0 0 0-4.8 0A12.5 12.5 0 0 0 9.9 4a17.5 17.5 0 0 0-4.4 1.4C2.9 8.8 2.2 12.1 2.5 15.3a17.7 17.7 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.8-.9.2-.1.3-.3.5-.4a12.6 12.6 0 0 0 10.6 0c.2.1.3.3.5.4-.6.4-1.2.6-1.8.9.3.7.7 1.3 1.1 1.9a17.6 17.6 0 0 0 5.4-2.7c.4-3.7-.6-7-2.2-9.9zM9.7 13.5c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6zm5.6 0c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6z"/></svg></a>
+        <a class="social-icon" href="https://www.youtube.com/@onyxjuggernaut" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.4-.44-5.02a3 3 0 0 0-2.1-2.1C17.8 4.4 12 4.4 12 4.4s-5.8 0-7.46.48a3 3 0 0 0-2.1 2.1C2 8.6 2 12 2 12s0 3.4.44 5.02a3 3 0 0 0 2.1 2.1C6.2 19.6 12 19.6 12 19.6s5.8 0 7.46-.48a3 3 0 0 0 2.1-2.1C22 15.4 22 12 22 12Z"/><path d="M10 15.2 15.5 12 10 8.8v6.4Z" fill="#07050c"/></svg></a>
+      </div>
+    <a class="live-badge" href="https://www.tiktok.com/@onyxjuggernaut" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="live-text" role="status">Offline</span></a>
   </div>
-  <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button type="button" class="hamburger-btn" command="show-modal" commandfor="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 
-<div id="mobile-menu">
-  <img class="mobile-menu-logo" src="emblem.png" alt="OnyxJuggernaut">
-  <nav>
-    <a href="index.html" class="active">Home</a>
-        <a href="schedule.html" class="">Stream Schedule</a>
-        <a href="events.html" class="">Special Events</a>
-        <a href="shop.html" class="">Shop</a>
-        <a href="contact.html" class="">Contact</a>
+<dialog id="menu" aria-label="Menu">
+  <button type="button" class="menu-close" command="close" commandfor="menu" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img class="menu-logo" src="emblem.png" width="600" height="208" alt="OnyxJuggernaut">
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+      <a href="schedule.html">Stream Schedule</a>
+      <a href="events.html">Special Events</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
   </nav>
   <div class="social-row">
-    <a class="social-icon" href="https://www.tiktok.com/@onyxjuggernaut?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82c-.7-.77-1.1-1.76-1.1-2.82h-3.1v13.36c0 1.56-1.27 2.83-2.83 2.83a2.83 2.83 0 0 1-2.83-2.83 2.83 2.83 0 0 1 2.83-2.83c.28 0 .55.04.8.12v-3.15c-.27-.04-.53-.06-.8-.06A5.94 5.94 0 0 0 3.64 16.4a5.94 5.94 0 0 0 5.93 5.94 5.94 5.94 0 0 0 5.93-5.94V9.02a7.9 7.9 0 0 0 4.6 1.47V7.4a4.85 4.85 0 0 1-3.5-1.58z"/></svg>
-        </a>
-        <a class="social-icon" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener" aria-label="Discord">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A17.6 17.6 0 0 0 15.9 4a12.5 12.5 0 0 0-.6 1.2 16.3 16.3 0 0 0-4.8 0A12.5 12.5 0 0 0 9.9 4a17.5 17.5 0 0 0-4.4 1.4C2.9 8.8 2.2 12.1 2.5 15.3a17.7 17.7 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.8-.9.2-.1.3-.3.5-.4a12.6 12.6 0 0 0 10.6 0c.2.1.3.3.5.4-.6.4-1.2.6-1.8.9.3.7.7 1.3 1.1 1.9a17.6 17.6 0 0 0 5.4-2.7c.4-3.7-.6-7-2.2-9.9zM9.7 13.5c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6zm5.6 0c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6z"/></svg>
-        </a>
-        <a class="social-icon" href="https://www.youtube.com/@onyxjuggernaut" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.44-5.02a3 3 0 0 0-2.1-2.1C17.8 4.4 12 4.4 12 4.4s-5.8 0-7.46.48a3 3 0 0 0-2.1 2.1C2 8.6 2 12 2 12s0 3.4.44 5.02a3 3 0 0 0 2.1 2.1C6.2 19.6 12 19.6 12 19.6s5.8 0 7.46-.48a3 3 0 0 0 2.1-2.1C22 15.4 22 12 22 12Z"/><path d="M10 15.2 15.5 12 10 8.8v6.4Z" fill="#07050c"/></svg>
-        </a>
-  </div>
-  <a id="live-badge-mobile" class="live-badge" href="https://www.tiktok.com/@onyxjuggernaut" target="_blank" rel="noopener">
-    <span class="dot"></span>
-    <span id="live-badge-mobile-text">Offline</span>
-  </a>
-</div>
+        <a class="social-icon" href="https://www.tiktok.com/@onyxjuggernaut?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82c-.7-.77-1.1-1.76-1.1-2.82h-3.1v13.36c0 1.56-1.27 2.83-2.83 2.83a2.83 2.83 0 0 1-2.83-2.83 2.83 2.83 0 0 1 2.83-2.83c.28 0 .55.04.8.12v-3.15c-.27-.04-.53-.06-.8-.06A5.94 5.94 0 0 0 3.64 16.4a5.94 5.94 0 0 0 5.93 5.94 5.94 5.94 0 0 0 5.93-5.94V9.02a7.9 7.9 0 0 0 4.6 1.47V7.4a4.85 4.85 0 0 1-3.5-1.58z"/></svg></a>
+        <a class="social-icon" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener" aria-label="Discord (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 5.4A17.6 17.6 0 0 0 15.9 4a12.5 12.5 0 0 0-.6 1.2 16.3 16.3 0 0 0-4.8 0A12.5 12.5 0 0 0 9.9 4a17.5 17.5 0 0 0-4.4 1.4C2.9 8.8 2.2 12.1 2.5 15.3a17.7 17.7 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.8-.9.2-.1.3-.3.5-.4a12.6 12.6 0 0 0 10.6 0c.2.1.3.3.5.4-.6.4-1.2.6-1.8.9.3.7.7 1.3 1.1 1.9a17.6 17.6 0 0 0 5.4-2.7c.4-3.7-.6-7-2.2-9.9zM9.7 13.5c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6zm5.6 0c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6z"/></svg></a>
+        <a class="social-icon" href="https://www.youtube.com/@onyxjuggernaut" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.4-.44-5.02a3 3 0 0 0-2.1-2.1C17.8 4.4 12 4.4 12 4.4s-5.8 0-7.46.48a3 3 0 0 0-2.1 2.1C2 8.6 2 12 2 12s0 3.4.44 5.02a3 3 0 0 0 2.1 2.1C6.2 19.6 12 19.6 12 19.6s5.8 0 7.46-.48a3 3 0 0 0 2.1-2.1C22 15.4 22 12 22 12Z"/><path d="M10 15.2 15.5 12 10 8.8v6.4Z" fill="#07050c"/></svg></a>
+      </div>
+  <a class="live-badge" href="https://www.tiktok.com/@onyxjuggernaut" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span class="live-text" role="status">Offline</span></a>
+</dialog>
 
-<main>
-    <section class="page-hero">
-      <div class="home-hero-grid">
-        <div>
-          <span class="eyebrow">Content Creator &middot; Live Streamer</span>
-          <h1>I'm<br><span class="gradient">OnyxJuggernaut</span></h1>
-          <p class="sub">Welcome! I'm OnyxJuggernaut. I stream Fortnite daily on TikTok, with more live platforms coming soon!</p>
-          <p class="sub">What started as a solo journey has unexpectedly evolved into a community for those who appreciate Fortnite with the perfect balance of sweat and friendliness.</p>
-          <p class="sub">I invite you to join my Discord to be the first to know about special streams, events, and giveaways&mdash;or simply to share your cat pics.</p>
-          <p class="sub" style="margin-top:32px;color:#fff;font-style:italic;">And remember, always seek high ground in endgame.<br>&mdash; OnyxJuggernaut</p>
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-art">
+        <img class="mascot" src="logo_hero.png" width="1000" height="922" alt="OnyxJuggernaut mascot: a horned, armored knight with arms crossed">
+      </div>
+      <div class="hero-copy">
+        <h1>Sweaty Fortnite.<br><em>Friendly people.</em></h1>
+        <p class="lead">I'm OnyxJuggernaut, live on TikTok, with more platforms coming soon.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.tiktok.com/@onyxjuggernaut?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82c-.7-.77-1.1-1.76-1.1-2.82h-3.1v13.36c0 1.56-1.27 2.83-2.83 2.83a2.83 2.83 0 0 1-2.83-2.83 2.83 2.83 0 0 1 2.83-2.83c.28 0 .55.04.8.12v-3.15c-.27-.04-.53-.06-.8-.06A5.94 5.94 0 0 0 3.64 16.4a5.94 5.94 0 0 0 5.93 5.94 5.94 5.94 0 0 0 5.93-5.94V9.02a7.9 7.9 0 0 0 4.6 1.47V7.4a4.85 4.85 0 0 1-3.5-1.58z"/></svg>Watch on TikTok</a>
+          <a class="textlink" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener">Join the Discord</a>
         </div>
-        <img class="home-hero-logo" src="logo_hero.png" alt="OnyxJuggernaut">
+        <p class="next"><span class="small">Next scheduled stream</span><strong id="next-when">Monday to Thursday, 8:30 PM ET</strong><span class="small" id="next-sub"></span></p>
       </div>
     </section>
+  </div>
 
+  <section class="band">
+    <div class="wrap">
+      <p class="statement reveal">What started as a solo journey is now a community for people who love Fortnite with the right balance of <span>sweat</span> and <span>friendliness</span>.</p>
+      <div class="two">
+        <div class="reveal">
+          <p class="lead">Join the Discord to be the first to know about special streams, events and giveaways, or simply to share your cat pics.</p>
+          <p style="margin-top:28px"><a class="btn" href="https://discord.gg/GzUb8BF6wR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 5.4A17.6 17.6 0 0 0 15.9 4a12.5 12.5 0 0 0-.6 1.2 16.3 16.3 0 0 0-4.8 0A12.5 12.5 0 0 0 9.9 4a17.5 17.5 0 0 0-4.4 1.4C2.9 8.8 2.2 12.1 2.5 15.3a17.7 17.7 0 0 0 5.4 2.7c.4-.6.8-1.2 1.1-1.9-.6-.2-1.2-.5-1.8-.9.2-.1.3-.3.5-.4a12.6 12.6 0 0 0 10.6 0c.2.1.3.3.5.4-.6.4-1.2.6-1.8.9.3.7.7 1.3 1.1 1.9a17.6 17.6 0 0 0 5.4-2.7c.4-3.7-.6-7-2.2-9.9zM9.7 13.5c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6zm5.6 0c-.8 0-1.4-.7-1.4-1.6 0-.9.6-1.6 1.4-1.6.8 0 1.4.7 1.4 1.6 0 .9-.6 1.6-1.4 1.6z"/></svg>Join the Discord</a></p>
+        </div>
+        <p class="signoff reveal">And remember, always seek high ground in endgame.<br>OnyxJuggernaut</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="band-head reveal">
+        <h2>The week</h2>
+        <a class="textlink" href="schedule.html">See the full schedule</a>
+      </div>
+      <div class="week-glance reveal">
+        <div class="glance fixed"><div class="d">Monday to Thursday</div><div class="t">8:30 PM ET</div></div>
+        <div class="glance loose"><div class="d">Friday to Sunday</div><div class="t">Spontaneous</div></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-    <p>&copy; <span id="year"></span> OnyxJuggernaut</p>
-  </footer>
+<footer>&copy; <span id="year"></span> OnyxJuggernaut</footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  const hamburgerBtn = document.getElementById('hamburger-btn');
-  if (hamburgerBtn) {
-    hamburgerBtn.addEventListener('click', () => {
-      document.body.classList.toggle('menu-open');
+/* Invoker commands are native in current browsers; wire the same behaviour where they are missing. */
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  document.querySelectorAll('button[commandfor]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.getAttribute('commandfor'));
+      var c = b.getAttribute('command');
+      if (!t) return;
+      if (c === 'show-modal') t.showModal();
+      else if (c === 'close') t.close();
+    });
+  });
+}
+/* Close the menu if the window is widened to the desktop layout. */
+var menu = document.getElementById('menu');
+if (menu) {
+  matchMedia('(min-width:901px)').addEventListener('change', function (e) { if (e.matches) menu.close(); });
+}
+
+/* Live status: status.json is kept current by the GitHub Actions workflow at the site root. */
+fetch('/status.json?_=' + Date.now(), { cache: 'no-store' })
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    document.querySelectorAll('.live-badge').forEach(function (badge) {
+      badge.classList.toggle('is-live', !!data.live);
+      badge.querySelector('.live-text').textContent = data.live ? 'Live Now' : 'Offline';
+    });
+  })
+  .catch(function () { /* badge stays "Offline" */ });
+
+/* Schedule is Mon-Thu 8:30 PM America/New_York. Show it in the visitor's own time zone. */
+(function () {
+  var TZ = 'America/New_York', H = 20, M = 30, FIXED = [1, 2, 3, 4];
+  var nyFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', weekday: 'short' });
+  function parts(t) { var o = {}; nyFmt.formatToParts(new Date(t)).forEach(function (p) { o[p.type] = p.value; }); return o; }
+  function off(t) { var p = parts(t); return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - t; }
+  function nyWall(y, mo, d) { var g = Date.UTC(y, mo, d, H, M); var t = g - off(g); t = g - off(t); return new Date(t); }
+  var now = Date.now(), np = parts(now);
+  var localTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  var localDay = new Intl.DateTimeFormat(undefined, { weekday: 'long' });
+  function sameAsNY(dt) { return -dt.getTimezoneOffset() * 60000 === off(+dt); }
+
+  /* next scheduled stream */
+  var el = document.getElementById('next-when');
+  if (el) {
+    for (var i = 0; i < 8; i++) {
+      var base = new Date(Date.UTC(+np.year, np.month - 1, +np.day + i));
+      if (FIXED.indexOf(base.getUTCDay()) === -1) continue;
+      var t = nyWall(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate());
+      if (+t <= now) continue;
+      var txt = localDay.format(t) + ', ' + localTime.format(t);
+      el.textContent = sameAsNY(t) ? localDay.format(t) + ', 8:30 PM ET' : txt;
+      var sub = document.getElementById('next-sub');
+      if (sub && !sameAsNY(t)) sub.textContent = '8:30 PM ET, shown in your time zone';
+      break;
+    }
+  }
+
+  /* schedule page: highlight today (ET) and show local times */
+  var rows = document.querySelectorAll('.week li');
+  if (rows.length) {
+    var todayDow = new Date(Date.UTC(+np.year, np.month - 1, +np.day)).getUTCDay();
+    rows.forEach(function (li) {
+      var dow = +li.dataset.dow;
+      if (dow === todayDow) li.classList.add('today');
+      if (FIXED.indexOf(dow) === -1) return;
+      for (var i = 0; i < 8; i++) {
+        var b = new Date(Date.UTC(+np.year, np.month - 1, +np.day + i));
+        if (b.getUTCDay() !== dow) continue;
+        var t = nyWall(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate());
+        if (!sameAsNY(t)) {
+          var ld = localDay.format(t), lt = localTime.format(t);
+          li.querySelector('.local').textContent = ld === li.querySelector('.d').textContent ? lt + ' in your time zone' : ld + ' ' + lt + ' in your time zone';
+        }
+        break;
+      }
     });
   }
-  document.querySelectorAll('#mobile-menu a').forEach(a => {
-    a.addEventListener('click', () => document.body.classList.remove('menu-open'));
-  });
-
-  fetch('status.json?_=' + Date.now())
-    .then(r => r.json())
-    .then(data => {
-      const ids = [['live-badge', 'live-badge-text'], ['live-badge-mobile', 'live-badge-mobile-text']];
-      ids.forEach(([badgeId, textId]) => {
-        const badge = document.getElementById(badgeId);
-        const text = document.getElementById(textId);
-        if (!badge) return;
-        if (data.live) {
-          badge.classList.add('is-live');
-          text.textContent = 'Live Now';
-        } else {
-          badge.classList.remove('is-live');
-          text.textContent = 'Offline';
-        }
-      });
-    })
-    .catch(() => { /* status.json missing or unreachable — badge stays at default "Offline" */ });
+})();
 </script>
-
 </body>
 </html>
